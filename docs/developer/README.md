@@ -16,7 +16,7 @@ cd brand-forge
 npm install
 
 # Set up AI provider (pick one)
-echo "OPENROUTER_API_KEY=your-key-here" > .env
+echo "ANTHROPIC_API_KEY=your-key-here" > .env
 
 # Run the CLI in dev mode
 npm run dev -- review --kit presets/signal-dispatch.json
@@ -68,8 +68,8 @@ Set **one** of these (checked in priority order):
 
 | Variable | Description | How to Get |
 |----------|-------------|------------|
-| `OPENROUTER_API_KEY` | OpenRouter API key (preferred — consistent with image-gen) | [openrouter.ai/keys](https://openrouter.ai/keys) |
-| `ANTHROPIC_API_KEY` | Direct Anthropic API key (fallback) | [console.anthropic.com](https://console.anthropic.com) |
+| `ANTHROPIC_API_KEY` | Direct Anthropic API key (preferred for text generators) | [console.anthropic.com](https://console.anthropic.com) |
+| `OPENROUTER_API_KEY` | OpenRouter API key (image generation; fallback for text generators) | [openrouter.ai/keys](https://openrouter.ai/keys) |
 | `VERCEL_OIDC_TOKEN` | Vercel AI Gateway token (requires `ai` package) | Run `vercel link` + `vercel env pull` |
 
 If you only need exporters, review, or media rendering, no API key is required.
@@ -222,7 +222,7 @@ Generators propose changes. Review gates validate. Humans approve via interactiv
 ### "No AI provider configured"
 
 **Symptom:** Error when running `generate` commands.
-**Solution:** Set `OPENROUTER_API_KEY` in your `.env` file. This is only needed for generator commands — export, review, media, and batch work without an API key.
+**Solution:** Set `ANTHROPIC_API_KEY` in your `.env` file. This is only needed for generator commands — export, review, media, and batch work without an API key.
 
 ### Font rendering issues in media
 

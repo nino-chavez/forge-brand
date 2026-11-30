@@ -13,7 +13,7 @@ cd brand-forge
 npm install
 ```
 
-Requires `OPENROUTER_API_KEY` in `.env` for AI generators (palette, fonts, voice, identity, logo).
+Requires `ANTHROPIC_API_KEY` in `.env` for the text generators (palette, fonts, voice, identity) and `OPENROUTER_API_KEY` for logo images.
 
 ## Commands
 
