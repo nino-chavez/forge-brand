@@ -177,8 +177,8 @@ Generators need an AI provider key. Everything else works without one.
 
 | Variable | Purpose |
 |----------|---------|
-| `OPENROUTER_API_KEY` | Primary AI provider (preferred) |
-| `ANTHROPIC_API_KEY` | Fallback AI provider |
+| `ANTHROPIC_API_KEY` | Text generators (preferred) |
+| `OPENROUTER_API_KEY` | Image generation; fallback for text generators |
 | `VERCEL_OIDC_TOKEN` | Vercel AI Gateway (requires `ai` package) |
 
 ## Anti-Slop Rules
